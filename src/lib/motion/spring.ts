@@ -24,6 +24,19 @@ export class Spring {
     return Math.abs(this.goal - this.value) < precision && Math.abs(this.speed) < precision * 8;
   }
 
+  /** The way it is going to take from here, as values at equal steps of time. It does not move yet. */
+  rehearse(step: number, precision: number): number[] {
+    const twin = new Spring(this.value, this.stiffness, this.damping, this.goal);
+    twin.speed = this.speed;
+    const way = [twin.value];
+    while (!twin.isStill(precision) && way.length < 400) {
+      twin.advance(step);
+      way.push(twin.value);
+    }
+    way[way.length - 1] = this.goal;
+    return way;
+  }
+
   rest() {
     this.value = this.goal;
     this.speed = 0;

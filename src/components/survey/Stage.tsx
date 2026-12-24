@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Bench } from "@/components/survey/Bench";
+import { ActiveFinding } from "@/lib/app/active-finding";
 import type { SurveyState, SurveyStore } from "@/lib/app/survey-store";
 import { describeDrawing, layoutDrawing } from "@/lib/drawing/layout";
 import { placeMarkers } from "@/lib/drawing/markers";
@@ -33,7 +34,7 @@ export function Stage({ state, store, onStop }: StageProps) {
   const tilt = useRef<LeanView>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [open, setOpen] = useState<string | null>(null);
-  const [active, setActive] = useState<string | null>(null);
+  const [active] = useState(() => new ActiveFinding());
 
   const drawing = useMemo(() => {
     if (!outline) return null;
@@ -72,7 +73,7 @@ export function Stage({ state, store, onStop }: StageProps) {
   const pick = (id: string) => {
     setFilter("all");
     setOpen(id);
-    setActive(id);
+    active.show(id);
     requestAnimationFrame(() => {
       const row = document.getElementById(`finding-${id}`);
       row?.scrollIntoView({ block: room.isWide ? "center" : "start", behavior: prefersCalm() ? "instant" : "smooth" });
@@ -91,7 +92,7 @@ export function Stage({ state, store, onStop }: StageProps) {
         {state.failure ? (
           <FailureNote failure={state.failure} address={state.address} />
         ) : report && isDrawn && score ? (
-          <Findings report={report} findings={findings} areas={score.areas} filter={filter} onFilter={setFilter} open={open} onOpen={setOpen} active={active} onActive={setActive} fixed={fixed} onFixed={store.toggleFixed} hasPosts={!room.isWide} />
+          <Findings report={report} findings={findings} areas={score.areas} filter={filter} onFilter={setFilter} open={open} onOpen={setOpen} active={active} fixed={fixed} onFixed={store.toggleFixed} hasPosts={!room.isWide} />
         ) : (
           <SiteLog steps={state.steps} />
         )}

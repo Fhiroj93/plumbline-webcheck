@@ -96,7 +96,7 @@
   border-top: 2px solid var(--line);
   background: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 8px);
   mask: linear-gradient(#000 2px, rgb(0 0 0 / 0.5) 2px);
-  animation: ground-in 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  animation: ground-in 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
 }
 @keyframes ground-in {
   from {
@@ -113,6 +113,14 @@
 }
 .elevation-body {
   will-change: transform;
+}
+/*
+ * The drawing is one layer that turns as a whole. Without this hint the browser gives every line and every
+ * sign that moves a layer of its own. While the signs were stamped that made 150 of them and stopped the
+ * page for half a second.
+ */
+.elevation-body .sheet {
+  will-change: contents;
 }
 .elevation-arc {
   position: absolute;
@@ -155,7 +163,7 @@
 }
 [data-drafting] [data-on] .d-area,
 [data-drafting] [data-on] .d-dashed {
-  animation: ink 0.3s 0.12s ease-out both;
+  animation: ink 0.3s 0.12s ease-out backwards;
 }
 [data-drafting] [data-on] .d-text {
   stroke: var(--line);
@@ -245,12 +253,12 @@
   font-stretch: 88%;
 }
 .marker-sign {
-  animation: stamp 0.44s calc(var(--order) * 32ms + 0.1s) linear(0, 0.4 14%, 1.14 34%, 1.2 42%, 0.97 62%, 1) both;
+  animation: stamp 0.44s calc(var(--order) * 32ms + 0.1s) linear(0, 0.4 14%, 1.14 34%, 1.2 42%, 0.97 62%, 1) backwards;
   transition: scale 0.16s ease-out;
 }
 .marker-leader,
 .marker-end {
-  animation: ink 0.3s calc(var(--order) * 32ms + 0.3s) both;
+  animation: ink 0.3s calc(var(--order) * 32ms + 0.3s) backwards;
 }
 @keyframes stamp {
   from {

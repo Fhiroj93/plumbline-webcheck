@@ -17,29 +17,42 @@
   width: 100%;
   height: 100%;
 }
-.plumb-bob {
+/* The part of the weight that can be grabbed. The weight itself is painted on the canvas. */
+.plumb-grip {
   position: absolute;
   top: 0;
   left: 0;
   width: 4rem;
   height: 10rem;
   margin-left: -2rem;
-  transform-origin: 50% 0;
   pointer-events: auto;
   touch-action: none;
   cursor: grab;
   will-change: transform;
 }
-.plumb-bob:active {
+.plumb-grip:active {
   cursor: grabbing;
-}
-.plumb-bob svg {
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 html:not([data-line]) .plumb {
   visibility: hidden;
+}
+
+/* What lies to the right of the string. The cut in this file is for the time before the first frame. */
+.beyond {
+  position: absolute;
+  inset: 0 -100% 0 0;
+  overflow: hidden;
+  overflow: clip;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+/* Both boxes are layers of their own, so that a new cut never paints the content again. */
+.beyond-back {
+  position: absolute;
+  inset: 0 50% 0 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  clip-path: inset(0 0 0 var(--hang));
 }
 
 /* The place where the string hangs in a section. */
@@ -56,7 +69,7 @@ html:not([data-line]) .hang {
 }
 
 @media (max-width: 44rem) {
-  .plumb-bob {
+  .plumb-grip {
     width: 2.5rem;
     height: 6.25rem;
     margin-left: -1.25rem;

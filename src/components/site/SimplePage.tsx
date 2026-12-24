@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Beyond } from "@/components/line/Beyond";
 import { PlumbLine } from "@/components/line/PlumbLine";
 import { Heading } from "@/components/ui/Heading";
 import { Ground } from "./Ground";
@@ -17,7 +18,9 @@ export function SimplePage({ wide, narrow, children }: SimplePageProps) {
     <div className="simple-page">
       <Header />
       <main id="main" className="simple" data-field="a" data-band="">
-        <div className="simple-layer" data-field="b" data-split="" />
+        <Beyond>
+          <div className="simple-layer" data-field="b" />
+        </Beyond>
         <span className="hang" data-hang="" />
         <div className="simple-title">
           <Heading as="h1" wide={wide} narrow={narrow} />

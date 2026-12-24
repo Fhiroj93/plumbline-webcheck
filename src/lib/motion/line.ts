@@ -16,6 +16,9 @@ const STEP = 1 / 480;
 const PERIOD = 2.1;
 /** After this many seconds a swing has a third of its width left. */
 const SWING_FADE = 1.9;
+/** Below this width in pixels a swing also loses up to END pixels per second. Otherwise its last bit would go on for many seconds. */
+const SMALL = 14;
+const END = 20;
 /** The lowest tone of the string, in swings per second, and how fast it fades. High tones fade first. */
 const TONE = 4.6;
 const TONE_FADE = 0.27;
@@ -23,6 +26,8 @@ const HIGH_TONE_LOSS = 0.02;
 /** How much of its speed the weight keeps when the string catches it. */
 const BOUNCE = 0.22;
 const WIDEST = Math.PI / 5;
+/** A string that is too long by less than these pixels still looks tight. Otherwise it would bulge each time the nail moves towards the weight. */
+const LOOSE = 3;
 
 export class PlumbLine {
   readonly pivot: Point = { x: 0, y: 0 };
@@ -49,6 +54,17 @@ export class PlumbLine {
     this.velocity.x = this.velocity.y = this.pivotSpeed = this.tilt = this.tiltSpeed = 0;
     this.wave.fill(0);
     this.speed.fill(0);
+  }
+
+  /** Makes the string longer or shorter. A tight string stays tight, so the weight goes along with it. */
+  reel(length: number) {
+    const { pivot, bob } = this;
+    if (Math.hypot(bob.x - pivot.x, bob.y - pivot.y) > this.length - LOOSE) {
+      const share = length / this.length;
+      bob.x = pivot.x + (bob.x - pivot.x) * share;
+      bob.y = pivot.y + (bob.y - pivot.y) * share;
+    }
+    this.length = length;
   }
 
   /** Lets the weight fall from the top edge, so that the string catches it. */
@@ -105,7 +121,7 @@ export class PlumbLine {
     const [dx, dy] = [bob.x - pivot.x, bob.y - pivot.y];
     const reach = Math.hypot(dx, dy) || 1;
     // A slack string is longer than the way it has to go, so it hangs in a belly to the side it came from.
-    const belly = Math.sqrt(Math.max(0, this.length ** 2 - reach ** 2)) * 0.32 * (dx > 0 ? -1 : 1);
+    const belly = Math.sqrt(Math.max(0, (this.length - LOOSE) ** 2 - reach ** 2)) * 0.32 * (dx > 0 ? -1 : 1);
     return Array.from({ length: points + 1 }, (_, i) => {
       const along = i / points;
       const offset = this.waveAt(along) + belly * Math.sin(Math.PI * along) * (1 - along * 0.35);
@@ -136,6 +152,7 @@ export class PlumbLine {
       const drag = Math.exp((-2 * STEP) / SWING_FADE);
       velocity.x *= drag;
       velocity.y *= drag;
+      this.settle();
     }
     bob.x += velocity.x * STEP;
     bob.y += velocity.y * STEP;
@@ -159,6 +176,17 @@ export class PlumbLine {
       velocity.x *= 0.98;
       velocity.y *= 0.98;
     }
+  }
+
+  /** Lets a small swing come to its end. Place and speed shrink together, so it keeps its rhythm and stops exactly below the nail. */
+  private settle() {
+    const { pivot, bob, velocity } = this;
+    const [aside, speed] = [bob.x - pivot.x, velocity.x - this.pivotSpeed];
+    const width = Math.hypot(aside, (speed * PERIOD) / (2 * Math.PI));
+    const lost = (END / (1 + (width / SMALL) ** 2)) * STEP;
+    const kept = width > lost ? 1 - lost / width : 0;
+    bob.x = pivot.x + aside * kept;
+    velocity.x = this.pivotSpeed + speed * kept;
   }
 
   private vibrate() {

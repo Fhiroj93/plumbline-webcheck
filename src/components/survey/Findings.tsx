@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { areaName } from "@/data/areas";
+import type { ActiveFinding } from "@/lib/app/active-finding";
 import { glide } from "@/lib/motion/glide";
 import { count } from "@/lib/numbers";
 import { effectText } from "@/lib/report/text";
@@ -19,8 +20,7 @@ interface FindingsProps {
   onFilter: (filter: Filter) => void;
   open: string | null;
   onOpen: (id: string | null) => void;
-  active: string | null;
-  onActive: (id: string | null) => void;
+  active: ActiveFinding;
   fixed: ReadonlySet<string>;
   onFixed: (id: string) => void;
   /** On phones the posts stand above the list. On wide windows they stand beside the drawing. */
@@ -30,7 +30,7 @@ interface FindingsProps {
 const FIRST = 12;
 
 /** Everything that leans, biggest effect first. Notes that cost nothing come last. */
-export function Findings({ report, findings, areas, filter, onFilter, open, onOpen, active, onActive, fixed, onFixed, hasPosts }: FindingsProps) {
+export function Findings({ report, findings, areas, filter, onFilter, open, onOpen, active, fixed, onFixed, hasPosts }: FindingsProps) {
   const list = useRef<HTMLDivElement>(null);
   const [showsAll, setShowsAll] = useState(false);
   const matching = findings.flatMap((finding, index) => (filter === "all" || finding.area === filter ? [{ finding, index }] : []));
@@ -60,10 +60,10 @@ export function Findings({ report, findings, areas, filter, onFilter, open, onOp
             number={finding.severity === "note" ? null : index + 1}
             effect={effectText(finding, report)}
             isOpen={open === finding.id}
-            isActive={active === finding.id}
+            active={active}
+            isBesideDrawing={!hasPosts}
             isFixed={fixed.has(finding.id)}
             onOpen={() => move(() => onOpen(open === finding.id ? null : finding.id))}
-            onActive={(isActive) => onActive(isActive ? finding.id : null)}
             onFixed={() => onFixed(finding.id)}
           />
         ))}

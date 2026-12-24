@@ -19,9 +19,6 @@
   position: absolute;
   inset: 0;
 }
-.hero-layer[data-split] {
-  clip-path: inset(0 0 0 var(--hang));
-}
 
 .poster {
   position: absolute;
@@ -162,6 +159,11 @@
 }
 
 /* The survey starts: the sheet is cut along the string, and both halves are pulled away. */
+.hero[data-leaving] :is(.beyond, .beyond-back) {
+  overflow: visible;
+  clip-path: none !important;
+  transform: none !important;
+}
 .hero[data-leaving] {
   position: fixed;
   inset: 0;

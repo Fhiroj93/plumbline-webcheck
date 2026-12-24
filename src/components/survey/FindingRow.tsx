@@ -1,5 +1,6 @@
 import { CopyButton } from "@/components/ui/CopyButton";
 import { areaName } from "@/data/areas";
+import { useIsActive, type ActiveFinding } from "@/lib/app/active-finding";
 import type { Evidence, Finding } from "@/lib/survey/types";
 import { findingText } from "@/lib/report/text";
 
@@ -10,10 +11,11 @@ interface FindingRowProps {
   /** "0.6°" */
   effect: string;
   isOpen: boolean;
-  isActive: boolean;
+  active: ActiveFinding;
+  /** On phones the drawing has scrolled away when the list is in view, so there is nothing to point at. */
+  isBesideDrawing: boolean;
   isFixed: boolean;
   onOpen: () => void;
-  onActive: (isActive: boolean) => void;
   onFixed: () => void;
 }
 
@@ -67,10 +69,12 @@ function FindingBody({ finding }: { finding: Finding }) {
   );
 }
 
-export function FindingRow({ finding, number, effect, isOpen, isActive, isFixed, onOpen, onActive, onFixed }: FindingRowProps) {
+export function FindingRow({ finding, number, effect, isOpen, active, isBesideDrawing, isFixed, onOpen, onFixed }: FindingRowProps) {
+  const isActive = useIsActive(active, finding.id);
+  const point = (id: string | null) => isBesideDrawing && active.point(id);
   const bodyId = `finding-${finding.id}-body`;
   return (
-    <li id={`finding-${finding.id}`} className="finding" data-active={isActive || undefined} data-fixed={isFixed || undefined} onPointerEnter={() => onActive(true)} onPointerLeave={() => onActive(false)} onFocus={() => onActive(true)}>
+    <li id={`finding-${finding.id}`} className="finding" data-active={isActive || undefined} data-fixed={isFixed || undefined} onPointerEnter={() => point(finding.id)} onPointerLeave={() => point(null)} onFocus={() => active.show(finding.id)}>
       <div className="finding-row">
         <h3>
           <button type="button" className="finding-head" aria-expanded={isOpen} aria-controls={isOpen ? bodyId : undefined} onClick={onOpen}>

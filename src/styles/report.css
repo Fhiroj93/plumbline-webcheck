@@ -95,7 +95,7 @@
   height: 2.1rem;
   border-left: 3px solid var(--line);
   transform: translateX(calc(min(var(--at), 99.6) * 1cqw - 1.5px));
-  animation: ruler-in 1s linear(0, 0.35 12%, 1.08 32%, 1.1 38%, 0.98 58%, 1) both;
+  animation: ruler-in 1s linear(0, 0.35 12%, 1.08 32%, 1.1 38%, 0.98 58%, 1) backwards;
 }
 .ruler-mark[data-over] {
   border-left-color: var(--brass);

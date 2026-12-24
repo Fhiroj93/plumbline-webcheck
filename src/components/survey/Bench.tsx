@@ -1,3 +1,4 @@
+import type { ActiveFinding } from "@/lib/app/active-finding";
 import type { SurveyState } from "@/lib/app/survey-store";
 import type { Drawing } from "@/lib/drawing/layout";
 import type { Marker } from "@/lib/drawing/markers";
@@ -5,6 +6,7 @@ import { unitFor, type Room } from "@/lib/drawing/room";
 import type { Verdict as Score } from "@/lib/survey/score";
 import type { Finding } from "@/lib/survey/types";
 import { fitLine } from "@/lib/type/fit";
+import { Beyond } from "@/components/line/Beyond";
 import { Elevation } from "./Elevation";
 import { Posts, type Filter } from "./Posts";
 import { Verdict } from "./Verdict";
@@ -14,7 +16,7 @@ interface BenchProps {
   room: Room;
   drawing: Drawing | null;
   markers: Marker[];
-  active: string | null;
+  active: ActiveFinding;
   score: Score | null;
   findings: Finding[];
   label?: string;
@@ -54,9 +56,11 @@ export function Bench({ state, room, drawing, markers, active, score, findings, 
       <div className="stage-layer" data-field="a">
         {layer(true)}
       </div>
-      <div className="stage-layer" data-field="b" data-split="" aria-hidden="true" style={{ clipPath: `inset(0 0 0 ${hang}px)` }}>
-        {layer(false)}
-      </div>
+      <Beyond at={`${hang}px`}>
+        <div className="stage-layer" data-field="b">
+          {layer(false)}
+        </div>
+      </Beyond>
       {/* When there is nothing to draw, the words come right below the address on phones. A short string leaves them room. */}
       <span className="hang" data-hang={isWide ? "" : state.failure ? "0.2" : "0.98"} style={{ left: hang }} />
       <div className="stage-front" style={{ left: margin, width: isWide ? left : "auto", right: isWide ? "auto" : margin }}>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent } from "react";
 import { fitHero } from "@/lib/type/hero-fit";
 import { subscribeToSize, windowSize } from "@/lib/window-size";
+import { Beyond } from "@/components/line/Beyond";
 import { lineStyle, Poster } from "./Poster";
 
 const EXAMPLES = ["wikipedia.org", "gov.uk", "example.com"];
@@ -55,10 +56,12 @@ export function Hero({ isLeaving, onLeft, onStart, onSample }: HeroProps) {
         <Poster address={address} fits={fits} />
         <p className="hero-intro">{INTRO}</p>
       </div>
-      <div className="hero-layer" data-field="b" data-split={isLeaving ? undefined : ""} aria-hidden="true">
-        <Poster address={address} fits={fits} />
-        <p className="hero-intro">{INTRO}</p>
-      </div>
+      <Beyond isCut={!isLeaving}>
+        <div className="hero-layer" data-field="b">
+          <Poster address={address} fits={fits} />
+          <p className="hero-intro">{INTRO}</p>
+        </div>
+      </Beyond>
       {!isLeaving && <span className="hang" data-hang="" />}
 
       <form className="hero-form" data-field="a" onSubmit={submit}>

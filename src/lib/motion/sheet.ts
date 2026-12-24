@@ -5,7 +5,7 @@
  *
  *   data-band            a field that spans the window. The string takes its colour from it.
  *   data-hang            an empty element at the place where the string should hang in this section.
- *   data-split           a layer that is only visible to the right of the string.
+ *   data-split           a box that shows its content only to the right of the string, see Beyond.tsx.
  *   data-ground          the top edge of the ground. The weight comes to rest on it.
  */
 export interface Band {

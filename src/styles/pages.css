@@ -84,7 +84,6 @@
 .simple-layer {
   position: absolute;
   inset: 0;
-  clip-path: inset(0 0 0 var(--hang));
 }
 .simple-title,
 .simple-text {
@@ -152,7 +151,7 @@
     display: block;
     min-height: 0;
   }
-  .simple-layer {
+  .simple .beyond {
     display: none;
   }
   /* The string hangs in the margin here, so the cord moves out of its way. */

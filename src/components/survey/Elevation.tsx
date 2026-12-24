@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Sheet } from "@/components/drawing/Sheet";
+import { useActiveId, useIsActive, type ActiveFinding } from "@/lib/app/active-finding";
 import type { Drawing } from "@/lib/drawing/layout";
 import type { Marker } from "@/lib/drawing/markers";
 
@@ -9,19 +10,27 @@ interface ElevationProps {
   unit: number;
   /** Where the middle of the wall meets the ground. */
   foot: { x: number; y: number };
-  markers?: Marker[];
-  active?: string | null;
-  fixed?: ReadonlySet<string>;
-  onPick?: (id: string) => void;
+  markers: Marker[];
+  active: ActiveFinding;
+  fixed: ReadonlySet<string>;
+  onPick: (id: string) => void;
   label?: string;
   /** Pixels between the string and the nearest thing to the right that the drawing must not touch. */
   room?: number;
 }
 
-function MarkerView({ marker, index, isActive, isFixed, onPick }: { marker: Marker; index: number; isActive: boolean; isFixed: boolean; onPick?: (id: string) => void }) {
+/** The frame around the part of the page that the active finding is about. */
+function Focus({ drawing, markers, active }: Pick<ElevationProps, "drawing" | "markers" | "active">) {
+  const id = useActiveId(active);
+  const box = drawing.parts.find((item) => item.id === markers.find((marker) => marker.id === id)?.part)?.box;
+  return box && <rect className="d-focus" x={box.x - 4} y={box.y - 4} width={box.w + 8} height={box.h + 8} />;
+}
+
+function MarkerView({ marker, index, active, isFixed, onPick }: { marker: Marker; index: number; isFixed: boolean } & Pick<ElevationProps, "active" | "onPick">) {
   const { x, y, size } = marker;
+  const isActive = useIsActive(active, marker.id);
   return (
-    <g className="marker" data-active={isActive || undefined} data-fixed={isFixed || undefined} style={{ "--order": index } as CSSProperties} onClick={() => onPick?.(marker.id)}>
+    <g className="marker" data-active={isActive || undefined} data-fixed={isFixed || undefined} style={{ "--order": index } as CSSProperties} onClick={() => onPick(marker.id)}>
       <path className="marker-leader" d={marker.leader} />
       <circle className="marker-end" cx={marker.end.x} cy={marker.end.y} r={2} />
       <g className="marker-sign" style={{ transformOrigin: `${x}px ${y}px` }}>
@@ -39,11 +48,10 @@ function MarkerView({ marker, index, isActive, isFixed, onPick }: { marker: Mark
 }
 
 /** The drawn page, standing on the ground line and ready to lean. Shown twice: once in the colours of each field. */
-export function Elevation({ drawing, unit, foot, markers = [], active, fixed, onPick, label, room }: ElevationProps) {
+export function Elevation({ drawing, unit, foot, markers, active, fixed, onPick, label, room }: ElevationProps) {
   const { view, width, ground } = drawing;
   const above = ground - view.y;
   const middle = width / 2;
-  const part = drawing.parts.find((item) => item.id === markers.find((marker) => marker.id === active)?.part);
   const reach = above + 18;
   const end = { x: Math.sin(Math.PI / 15) * reach, y: Math.cos(Math.PI / 15) * reach };
   return (
@@ -52,9 +60,9 @@ export function Elevation({ drawing, unit, foot, markers = [], active, fixed, on
         <Sheet drawing={drawing} label={label}>
           <path className="d-axis" d={`M${middle} ${view.y - 24}V${ground}`} />
           <text className="d-angle" data-lean-number="" x={middle + 9} y={view.y - 11} />
-          {part && <rect className="d-focus" x={part.box.x - 4} y={part.box.y - 4} width={part.box.w + 8} height={part.box.h + 8} />}
+          <Focus drawing={drawing} markers={markers} active={active} />
           {markers.map((marker, index) => (
-            <MarkerView key={marker.id} marker={marker} index={index} isActive={marker.id === active} isFixed={fixed?.has(marker.id) ?? false} onPick={onPick} />
+            <MarkerView key={marker.id} marker={marker} index={index} active={active} isFixed={fixed.has(marker.id)} onPick={onPick} />
           ))}
         </Sheet>
       </div>
