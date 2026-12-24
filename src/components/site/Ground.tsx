@@ -19,7 +19,7 @@ export function Ground() {
       <div className="ground-body">
         <div>
           <p className="ground-maker">Made by {site.author.name}</p>
-          <p>He teaches beginners to build with AI. Plumbline is free, needs no account, and its code is open under the MIT licence.</p>
+          <p>Fhiroj teaches beginners to build with AI. Plumbline is free, needs no account, and its code is open under the MIT licence.</p>
         </div>
         <nav aria-label="Contact">
           {contactLinks.map(({ label, href }) => (
