@@ -1,0 +1,63 @@
+/* What stands straight, and what the survey could not see */
+.passed {
+  margin-top: 1.5rem;
+}
+.passed summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1.5px;
+}
+.passed > div {
+  columns: 3 17rem;
+  column-gap: 3.5rem;
+  margin-top: 1.25rem;
+}
+.passed section {
+  break-inside: avoid-column;
+  margin-bottom: 2.25rem;
+}
+.passed ul {
+  margin-top: 0.4rem;
+}
+.passed li {
+  position: relative;
+  padding: 0.35rem 0 0.35rem 1.3rem;
+  line-height: 1.35;
+}
+.passed li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.45rem;
+  height: 0.95rem;
+  border-left: 2.5px solid var(--line);
+}
+.unseen {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: repeating-linear-gradient(135deg, var(--fill) 0 2px, transparent 2px 11px);
+  border: 1.5px dashed var(--line);
+}
+.unseen p {
+  max-width: 44rem;
+  margin-top: 0.6rem;
+}
+.unseen ul {
+  margin-top: 1.25rem;
+  columns: 2 20rem;
+  column-gap: 3rem;
+}
+.unseen li {
+  break-inside: avoid;
+  padding-block: 0.4rem;
+}
+@media (max-width: 44rem) {
+  .unseen {
+    padding: 1.25rem 1.1rem;
+  }
+}

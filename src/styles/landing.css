@@ -1,0 +1,120 @@
+/* Three sheets of tracing paper that turn out to be the same drawing */
+.same {
+  --hang: calc(var(--m) + (100% - 2 * var(--m) - var(--gutter)) * 0.4);
+}
+.same-grid {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  column-gap: 8%;
+  align-items: center;
+}
+.same-words p {
+  margin-top: 1.25rem;
+  max-width: 31rem;
+}
+.same-words .button {
+  margin: 2rem 0 0 0.45rem;
+}
+.tracings {
+  --width: 52cqw;
+  --step: 45%;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1 / 0.8;
+}
+.tracing {
+  --spring: linear(0, 0.18 7%, 0.72 20%, 1.03 30%, 1.09 37%, 1.03 50%, 0.99 62%, 1);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--width);
+  overflow: visible;
+  translate: calc(-50% + var(--i) * var(--step)) calc(-50% + var(--i) * 1.5rem);
+  rotate: calc(var(--i) * 3.2deg - 0.8deg);
+  transition:
+    translate 1.25s var(--spring),
+    rotate 1.25s var(--spring);
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.tracing:nth-child(2) {
+  transition-delay: 0.08s;
+}
+.tracing:nth-child(3) {
+  transition-delay: 0.16s;
+}
+.tracing-paper {
+  fill: color-mix(in srgb, var(--line) 9%, transparent);
+}
+.tracing .solid {
+  fill: var(--line);
+}
+.tracing .faint {
+  stroke-width: 6;
+  opacity: 0.45;
+}
+.tracing text {
+  fill: var(--line);
+  stroke: none;
+  font-size: 22px;
+  font-weight: 750;
+  text-anchor: middle;
+}
+.tracing .tracing-name {
+  fill: var(--brass);
+  font-size: 21px;
+  font-weight: 800;
+  text-anchor: start;
+}
+.tracings[data-stacked] .tracing {
+  translate: -50% -50%;
+  rotate: 0deg;
+}
+/* What matches, with a line to the place on the sheet */
+.tracing-sign {
+  position: absolute;
+  top: calc(50% + (var(--y) - 0.5) * var(--width) * 4 / 3);
+  width: calc((100cqw - var(--width)) / 2 - 0.9rem);
+  padding-top: 0.35rem;
+  border-top: 1.5px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.25;
+  text-wrap: balance;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tracing-sign[data-side="left"] {
+  left: 0;
+}
+.tracing-sign[data-side="right"] {
+  right: 0;
+  text-align: right;
+}
+.tracings[data-stacked] .tracing-sign {
+  opacity: 1;
+  transition: opacity 0.5s 1s;
+}
+
+@media (max-width: 59.99rem) {
+  .same {
+    --hang: calc(100% - 1.15rem);
+  }
+  .same-grid {
+    display: block;
+  }
+  .tracings {
+    margin-top: 3rem;
+    max-width: 44rem;
+  }
+}
+@media (max-width: 44rem) {
+  .tracings {
+    --width: 64cqw;
+    --step: 27%;
+    aspect-ratio: 1 / 0.98;
+  }
+  .tracing-sign {
+    display: none;
+  }
+}

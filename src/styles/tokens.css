@@ -1,0 +1,70 @@
+/*
+ * Three colours, and shades of those three. Nothing else, not even for "good" and "bad":
+ * a state is shown by shape, fill, weight and words.
+ *
+ * A field is one side of the plumb line. Field A is the drawing side, field B is the reading side.
+ * Everything inside a field takes its colours from the four variables below, so the same drawing
+ * can lie half on one field and half on the other.
+ */
+:root {
+  --blue: #1b3fd6;
+  --plaster: #e7e9e4;
+  --brass: #e8ae2e;
+  --night: #0a1440;
+  --chalk: #d6deff;
+  --brass-light: #f6d27a;
+  --brass-deep: #a87612;
+}
+
+[data-field="a"] {
+  --bg: var(--blue);
+  --ink: var(--plaster);
+  --line: var(--plaster);
+  --soft: #d3d9ec;
+  --fill: rgb(231 233 228 / 0.12);
+  --mark: var(--brass);
+}
+
+[data-field="b"] {
+  --bg: var(--plaster);
+  --ink: var(--night);
+  --line: var(--blue);
+  --soft: #3d4668;
+  --fill: rgb(27 63 214 / 0.1);
+  --mark: var(--night);
+}
+
+[data-theme="dark"] [data-field="a"] {
+  --bg: #15309f;
+  --ink: var(--chalk);
+  --line: var(--chalk);
+  --soft: #bcc8f7;
+  --fill: rgb(214 222 255 / 0.12);
+  --mark: var(--brass);
+}
+
+[data-theme="dark"] [data-field="b"] {
+  --bg: var(--night);
+  --ink: var(--chalk);
+  --line: var(--chalk);
+  --soft: #a9b6e6;
+  --fill: rgb(214 222 255 / 0.09);
+  --mark: var(--brass);
+}
+
+[data-field] {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  background: var(--plaster);
+  color: var(--night);
+}
+[data-theme="dark"] body {
+  background: var(--night);
+  color: var(--chalk);
+}

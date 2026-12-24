@@ -1,0 +1,113 @@
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 25;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-inline: 3rem;
+  pointer-events: none;
+}
+.site-header > * {
+  pointer-events: auto;
+}
+.site-header [data-field] {
+  background: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+.site-header .link {
+  margin-top: 1.05rem;
+  padding-block: 0.6rem;
+  font-size: 1.0625rem;
+}
+.wordmark {
+  margin-top: 0.9rem;
+  padding-block: 0.6rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--line);
+  transition: font-stretch 0.25s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.wordmark:hover {
+  font-stretch: 118%;
+}
+.site-header .skip {
+  position: fixed;
+  top: 0.9rem;
+  left: 3rem;
+  z-index: 40;
+  display: inline-flex;
+  background: var(--line);
+}
+.skip:not(:focus) {
+  transform: translateY(-6rem);
+}
+
+/* The pull cord. The drawing is longer than the button, so that no gap shows when it is pulled. */
+.cord {
+  width: 44px;
+  height: 7rem;
+  margin-right: -0.6rem;
+  cursor: grab;
+  touch-action: none;
+}
+.cord:active {
+  cursor: grabbing;
+}
+.cord svg {
+  width: 44px;
+  height: 7.5rem;
+  overflow: visible;
+  transform: translateY(calc(var(--pull, 0px) - 0.75rem));
+}
+.cord-string,
+.cord-ring {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.75;
+}
+.cord-ring {
+  stroke: var(--bg);
+}
+.cord-knob {
+  fill: var(--line);
+  transition: scale 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+  transform-origin: 22px 92px;
+}
+.cord:hover .cord-knob {
+  scale: 1.14;
+}
+
+/* The theme change draws its own shape, so the browser's own fade is switched off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (max-width: 44rem) {
+  .site-header {
+    padding-inline: 1.25rem 0.7rem;
+  }
+  .site-header [data-field] {
+    gap: 0.4rem;
+  }
+  .site-header .link {
+    margin-top: 0.75rem;
+  }
+  .wordmark {
+    margin-top: 0.5rem;
+  }
+  .header-long {
+    display: none;
+  }
+  .cord {
+    height: 5.5rem;
+  }
+  .cord svg {
+    transform: translateY(calc(var(--pull, 0px) - 2rem));
+  }
+}

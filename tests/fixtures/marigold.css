@@ -1,0 +1,9 @@
+@font-face { font-family: "Bakery Serif"; src: url("/fonts/bakery-serif.woff2") format("woff2"); font-display: swap; }
+body { margin: 0; font-family: "Bakery Serif", Georgia, serif; font-size: 17px; color: #2d2620; background: #ffffff; }
+.site-header { display: flex; justify-content: space-between; padding: 20px 32px; }
+.site-header li { display: inline-block; margin-left: 24px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.btn { display: inline-block; padding: 14px 22px; background: #b4541a; color: #ffffff; }
+.small { font-size: 11px; }
+img { max-width: 100%; height: auto; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }

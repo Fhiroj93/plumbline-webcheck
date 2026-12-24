@@ -1,0 +1,434 @@
+/*
+ * The survey. On wide windows the drawing stays in view while the findings scroll past it on the
+ * right. On phones they stand below each other.
+ */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  --string: var(--night);
+  --dust-left: var(--plaster);
+  --dust-right: var(--blue);
+}
+[data-theme="dark"] .stage {
+  --string: var(--chalk);
+  --dust-left: var(--chalk);
+  --dust-right: var(--chalk);
+}
+.stage-sheet {
+  grid-area: 1 / 1;
+  position: relative;
+  height: 100svh;
+  min-height: 36rem;
+  overflow: hidden;
+}
+.stage[data-wide] .stage-sheet {
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+.stage[data-failed]:not([data-wide]) .stage-sheet {
+  height: 17rem;
+  min-height: 0;
+}
+.stage-layer {
+  position: absolute;
+  inset: 0;
+}
+/* Without min-width, one long line of code would make the whole column wider than the window. */
+.stage-side {
+  grid-row: 2;
+  min-width: 0;
+  padding: 2.5rem 1.25rem 5rem;
+  position: relative;
+}
+.stage[data-wide] .stage-side {
+  grid-area: 1 / 1;
+  min-height: 100svh;
+  padding: 6.5rem 0 7rem;
+  z-index: 2;
+}
+
+/* What the page is called, and the number. */
+.stage-address {
+  position: absolute;
+  top: 4.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--line);
+}
+.stage[data-wide] .stage-address {
+  top: 6.25rem;
+}
+.stage-sample {
+  position: absolute;
+  font-size: 1rem;
+  line-height: 1.25;
+  color: var(--soft);
+  max-width: 9.5rem;
+}
+.stage[data-wide] .stage-sample {
+  max-width: none;
+}
+.stage-front {
+  position: absolute;
+  top: 7.75rem;
+  z-index: 3;
+  pointer-events: none;
+}
+.stage-front > * {
+  pointer-events: auto;
+}
+.stage-front [data-field] {
+  background: none;
+}
+.stage[data-wide] .stage-front {
+  top: 10.25rem;
+}
+
+/* The ground everything stands on, with the hatching that means "earth" in every building plan. */
+.ground-line {
+  position: absolute;
+  inset-inline: 0;
+  height: 0.8rem;
+  border-top: 2px solid var(--line);
+  background: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 8px);
+  mask: linear-gradient(#000 2px, rgb(0 0 0 / 0.5) 2px);
+  animation: ground-in 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+@keyframes ground-in {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The drawn page */
+.elevation {
+  position: absolute;
+}
+.elevation-body {
+  will-change: transform;
+}
+.elevation-arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.elevation-arc path {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 2.5;
+  stroke-dasharray: 0 100;
+}
+.d-axis {
+  stroke: var(--line);
+  stroke-width: 1.2;
+  stroke-dasharray: 15 4 2 4;
+  opacity: 0.85;
+}
+[data-drafting] .d-axis,
+[data-drafting] .d-angle {
+  opacity: 0;
+}
+.d-focus {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+
+/* The pen. A part is hidden until the drafter switches it on, and only while the drawing is being made. */
+[data-drafting] [data-part]:not([data-on]) {
+  visibility: hidden;
+}
+[data-drafting] [data-on] .d-line:not(.d-dashed),
+[data-drafting] [data-on] .d-words {
+  stroke-dasharray: 1;
+  animation: pen 0.4s cubic-bezier(0.35, 0.1, 0.3, 1) both;
+}
+[data-drafting] [data-on] .d-area,
+[data-drafting] [data-on] .d-dashed {
+  animation: ink 0.3s 0.12s ease-out both;
+}
+[data-drafting] [data-on] .d-text {
+  stroke: var(--line);
+  stroke-width: 0.7;
+  stroke-dasharray: 90;
+  animation: letter 0.42s ease-out both;
+}
+@keyframes pen {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes letter {
+  from {
+    stroke-dashoffset: 90;
+    fill-opacity: 0;
+  }
+  55% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0;
+  }
+}
+.guide {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+[data-drafting] .guide {
+  opacity: 0.55;
+}
+.guide-x {
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  border-left: 1px solid var(--line);
+  transform: translateX(var(--guide-x, 0));
+  transition: transform 0.16s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.4s;
+}
+.guide-y {
+  left: -40vw;
+  top: 0;
+  width: calc(100% + 80vw);
+  height: 100%;
+  border-top: 1px solid var(--line);
+  transform: translateY(var(--guide-y, 0));
+  transition: transform 0.16s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.4s;
+}
+
+/* Numbered brass signs */
+.marker {
+  cursor: pointer;
+}
+.marker-leader {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.1;
+}
+.marker-end {
+  fill: var(--mark);
+}
+.marker-sign circle {
+  fill: var(--brass);
+  stroke: var(--night);
+  stroke-width: 1.4;
+}
+.marker-sign text {
+  fill: var(--night);
+  font-weight: 750;
+  font-stretch: 84%;
+  text-anchor: middle;
+}
+.d-angle {
+  fill: var(--mark);
+  font-size: 21px;
+  font-weight: 750;
+  font-stretch: 88%;
+}
+.marker-sign {
+  animation: stamp 0.44s calc(var(--order) * 32ms + 0.1s) linear(0, 0.4 14%, 1.14 34%, 1.2 42%, 0.97 62%, 1) both;
+  transition: scale 0.16s ease-out;
+}
+.marker-leader,
+.marker-end {
+  animation: ink 0.3s calc(var(--order) * 32ms + 0.3s) both;
+}
+@keyframes stamp {
+  from {
+    transform: scale(0);
+  }
+}
+.marker:hover .marker-sign,
+.marker[data-active] .marker-sign {
+  scale: 1.32;
+}
+.marker[data-active] .marker-leader {
+  stroke-width: 2.4;
+}
+.marker[data-fixed] .marker-sign circle {
+  fill: var(--bg);
+  stroke: var(--line);
+}
+.marker[data-fixed] .marker-leader,
+.marker[data-fixed] .marker-end {
+  opacity: 0.25;
+}
+.marker-tick {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.2;
+}
+
+/* The verdict */
+.verdict-now {
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.25;
+  min-height: 3.5rem;
+  max-width: 17rem;
+}
+.verdict-stop {
+  padding-block: 0.6rem;
+}
+.verdict-leans {
+  font-weight: 600;
+  font-stretch: 112%;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.verdict-number {
+  width: fit-content;
+  background: var(--bg);
+  color: var(--brass);
+  font-weight: 800;
+  line-height: 0.86;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  margin-left: -0.05em;
+  white-space: nowrap;
+}
+.verdict-words {
+  margin-top: 1.1rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.verdict-score {
+  margin-top: 0.35rem;
+}
+.verdict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+  margin-top: 1.4rem;
+}
+.verdict-actions .link {
+  padding-block: 0.6rem;
+}
+.stage[data-wide] .verdict-words {
+  color: var(--plaster);
+}
+[data-theme="dark"] .stage[data-wide] .verdict-words {
+  color: var(--chalk);
+}
+.stage:not([data-wide]) .verdict {
+  display: grid;
+  grid-template-columns: calc(50vw - 1.25rem) 1fr;
+}
+.stage:not([data-wide]) .verdict-words {
+  grid-area: 1 / 2 / 3 / 3;
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.stage:not([data-wide]) .verdict-actions {
+  display: none;
+}
+.stage:not([data-wide]) .verdict-now {
+  font-size: 1.0625rem;
+  max-width: calc(50vw - 2.5rem);
+}
+
+/* Fence posts */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 2px solid var(--line);
+  margin-bottom: 2.1rem;
+}
+.stage-posts {
+  margin-top: 1.9rem;
+}
+.post {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  min-width: 44px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.post svg {
+  height: clamp(2.75rem, 7.5svh, 4.4rem);
+  overflow: visible;
+}
+.post-score {
+  font-weight: 750;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.post-name {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  font-size: 0.875rem;
+  line-height: 1.1;
+  font-stretch: 78%;
+  font-weight: 600;
+}
+.post-wood {
+  fill: var(--fill);
+  stroke: var(--line);
+  stroke-width: 1.6;
+  transform-origin: 20px 73px;
+  rotate: var(--post-lean);
+  transition: rotate 0.9s linear(0, 0.5 14%, 1.2 27%, 1.24 33%, 0.96 52%, 0.95 58%, 1.01 78%, 1), fill 0.15s;
+}
+.post-plumb {
+  stroke: var(--line);
+  stroke-width: 0.8;
+  opacity: 0.55;
+}
+.post:hover .post-wood {
+  fill: color-mix(in srgb, var(--line) 45%, transparent);
+}
+.post[aria-pressed="true"] .post-wood {
+  fill: var(--line);
+}
+.post[aria-pressed="true"] .post-name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+.post[data-dim] {
+  opacity: 0.6;
+}
+
+@media (max-height: 50rem) {
+  .stage[data-wide] .stage-address {
+    top: 4.75rem;
+  }
+  .stage[data-wide] .stage-front {
+    top: 8.25rem;
+  }
+  .verdict-words {
+    margin-top: 0.8rem;
+  }
+  .verdict-actions {
+    margin-top: 1rem;
+  }
+  .stage-posts {
+    margin-top: 1.25rem;
+  }
+}

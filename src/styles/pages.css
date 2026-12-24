@@ -1,0 +1,174 @@
+/* The ground: the weight comes to rest on its upper edge */
+.ground {
+  --m: max(3rem, calc((100% - 84rem) / 2));
+  --hang: calc(100% - var(--m) + 0.4rem);
+  --string: var(--ink);
+  --dust-left: var(--line);
+  --dust-right: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.ground-air {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 19rem;
+  padding: 0 calc(var(--m) + 9rem) 3.25rem calc(var(--m) + 0.45rem);
+}
+.ground-zero {
+  position: absolute;
+  right: calc(100% - var(--hang) + 2.6rem);
+  bottom: 0.5rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ground-zero svg {
+  width: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+.ground-top {
+  height: 2.4rem;
+  border-top: 3px solid var(--line);
+  background: repeating-linear-gradient(135deg, var(--line) 0 1.5px, transparent 1.5px 13px);
+  mask: linear-gradient(#000 20%, transparent);
+}
+.ground-body {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr;
+  gap: 2.5rem 4rem;
+  padding: 1.5rem var(--m) 3.5rem;
+}
+.ground-body p:last-child {
+  max-width: 32rem;
+  margin-top: 0.75rem;
+}
+.ground-maker {
+  font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem);
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 78%;
+}
+.ground nav {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+.ground nav .link {
+  padding-block: 0.6rem;
+}
+
+/* Privacy, "no page here" and the error page: a title on one side of the string, words on the other */
+.simple {
+  --m: max(3rem, calc((100% - 84rem) / 2));
+  --hang: 42%;
+  --string: var(--night);
+  --dust-left: var(--plaster);
+  --dust-right: var(--blue);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  min-height: 88svh;
+}
+[data-theme="dark"] .simple {
+  --string: var(--chalk);
+  --dust-left: var(--chalk);
+  --dust-right: var(--chalk);
+}
+.simple-layer {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--hang));
+}
+.simple-title,
+.simple-text {
+  position: relative;
+  background: none;
+}
+.simple-title {
+  padding: 11rem 3.5rem 6rem var(--m);
+}
+.simple-text {
+  padding: 11rem var(--m) 7rem 5rem;
+}
+.simple-text > * {
+  max-width: 38rem;
+}
+.simple-text h2 {
+  margin-top: 2.25rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 750;
+}
+.simple-text h2:first-child {
+  margin-top: 0;
+}
+.simple-text p {
+  margin-top: 0.5rem;
+}
+.simple-text .simple-lead {
+  margin: 0 0 2rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+.simple-text > .button {
+  margin-left: 0.45rem;
+}
+.simple-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  padding-left: 0.45rem;
+}
+
+@media (max-width: 59.99rem) {
+  .ground {
+    --m: 1.25rem;
+    --hang: calc(100% - 1.15rem - 0.5rem);
+  }
+  .ground-air {
+    min-height: 13rem;
+  }
+  .ground-zero {
+    right: calc(100% - var(--hang) + 1.7rem);
+  }
+  .ground-body {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1rem;
+  }
+  .ground-body > div {
+    grid-column: 1 / -1;
+  }
+  .simple {
+    --hang: calc(100% - 1.15rem);
+    --string: var(--ink);
+    display: block;
+    min-height: 0;
+  }
+  .simple-layer {
+    display: none;
+  }
+  /* The string hangs in the margin here, so the cord moves out of its way. */
+  .simple-page .site-header {
+    padding-right: 2.7rem;
+  }
+  .simple-title {
+    padding: 7.5rem 2.9rem 2.5rem 1.25rem;
+  }
+  .simple-text {
+    padding: 2.75rem 2.9rem 4.5rem 1.25rem;
+    background: var(--bg);
+  }
+  [data-theme="light"] .simple-page .site-header [data-field="b"] {
+    --line: var(--plaster);
+    --ink: var(--plaster);
+    --bg: var(--blue);
+  }
+}

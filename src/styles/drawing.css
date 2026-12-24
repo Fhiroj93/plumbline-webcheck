@@ -1,0 +1,40 @@
+/* The elevation of a page. Every stroke takes its colour from the field it lies on. */
+.sheet {
+  display: block;
+  overflow: visible;
+  font-family: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+}
+.d-line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.d-heavy {
+  stroke-width: 1.8;
+}
+.d-dashed {
+  stroke-dasharray: 4 3;
+}
+.d-words {
+  fill: none;
+  stroke: var(--line);
+  opacity: 0.62;
+}
+.d-area.d-soft {
+  fill: var(--fill);
+}
+.d-area.d-solid {
+  fill: var(--line);
+}
+.d-area.d-paper {
+  fill: var(--bg);
+}
+.d-text {
+  fill: var(--line);
+}
+.d-ink-soft {
+  fill: var(--soft);
+}
+.d-ink-outline {
+  fill: var(--bg);
+}

@@ -1,0 +1,192 @@
+/* The first screen. One sentence, cut in two by the string. The middle line is the field to type in. */
+.hero {
+  --hang: 62%;
+  --string: var(--night);
+  --dust-left: var(--plaster);
+  --dust-right: var(--blue);
+  --margin: 3rem;
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+}
+[data-theme="dark"] .hero {
+  --string: var(--chalk);
+  --dust-left: var(--chalk);
+  --dust-right: var(--chalk);
+}
+.hero-layer {
+  position: absolute;
+  inset: 0;
+}
+.hero-layer[data-split] {
+  clip-path: inset(0 0 0 var(--hang));
+}
+
+.poster {
+  position: absolute;
+  inset: 13svh var(--margin) auto;
+  display: grid;
+  transform-origin: calc(var(--hang) + 0.6rem) 55%;
+  rotate: 3.2deg;
+  /* A spring as a curve: it goes past the goal, comes back and settles. */
+  transition: rotate 1.1s linear(0, 0.018, 0.071 2.4%, 0.282 5.5%, 0.888 12.7%, 1.078 16%, 1.189 19.3%, 1.224 22.7%, 1.194 26.6%, 1.028 35.7%, 0.966 41%, 0.950 45.6%, 0.957 50.5%, 0.994 59.6%, 1.008 65%, 1.011 70%, 0.999 84%, 1);
+  white-space: nowrap;
+  color: var(--line);
+}
+.hero[data-straight] .poster {
+  rotate: 0deg;
+}
+.poster-line {
+  display: block;
+  font-weight: 800;
+  line-height: 0.98;
+  height: 0.98em;
+  /* Close to the final size until the script has measured the window. */
+  font-size: min(21.5svh, 13.3vw);
+  font-stretch: 104%;
+  letter-spacing: 0;
+}
+.poster-hint {
+  color: var(--bg);
+  -webkit-text-stroke: 0.028em var(--line);
+  paint-order: stroke fill;
+}
+.poster-front [data-line="0"] {
+  visibility: hidden;
+}
+/* The dimension line above the address says what the middle line is for. */
+.poster-measure {
+  position: absolute;
+  top: calc(var(--first-line, 13svh) - 0.2rem);
+  left: calc(var(--first-word, 15%) + 1.9rem);
+  right: 0;
+  color: var(--line);
+  --lead: 1.75rem;
+}
+.poster-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--brass);
+}
+.poster-input::selection {
+  background: rgb(232 174 46 / 0.45);
+}
+.hero-form {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+.hero-actions {
+  position: absolute;
+  left: var(--margin);
+  bottom: 2.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  max-width: calc(var(--hang) - var(--margin) - 4rem);
+}
+.hero-go {
+  min-height: 4rem;
+  padding-inline: 2rem;
+  font-size: 1.375rem;
+  font-weight: 750;
+}
+.hero-examples {
+  font-size: 1.0625rem;
+}
+.hero-examples .link,
+.hero-sample {
+  padding-block: 0.6rem;
+}
+.hero-intro {
+  position: absolute;
+  left: calc(var(--hang) + 4rem);
+  right: var(--margin);
+  bottom: 2.75rem;
+  max-width: 27rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (max-width: 44rem) {
+  .hero {
+    --hang: 74%;
+    --margin: 1.25rem;
+  }
+  .poster {
+    top: 11.5svh;
+  }
+  .poster-line {
+    font-size: 18vw;
+    font-stretch: 62%;
+  }
+  .poster-measure {
+    top: 4.1rem;
+    left: calc(var(--first-word, 34%) + 0.7rem);
+    --lead: 0.4rem;
+    gap: 0.4rem;
+  }
+  .hero-intro {
+    left: var(--margin);
+    right: calc(100% - var(--hang) + 1.4rem);
+    top: calc(11.5svh + var(--poster-h, 60vw) + 1.9rem);
+    bottom: auto;
+    font-size: 1.0625rem;
+  }
+  .hero-actions {
+    bottom: 1.5rem;
+    gap: 0.4rem 1.25rem;
+    max-width: calc(var(--hang) - var(--margin) - 1.6rem);
+  }
+  .hero-go {
+    margin-bottom: 0.6rem;
+  }
+  .hero-examples {
+    line-height: 2.6rem;
+  }
+  .hero-spare {
+    display: none;
+  }
+  .hero-examples .link {
+    padding-block: 0;
+    line-height: 1.5;
+  }
+}
+
+/* The survey starts: the sheet is cut along the string, and both halves are pulled away. */
+.hero[data-leaving] {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  height: auto;
+  pointer-events: none;
+}
+.hero[data-leaving] .hero-layer {
+  animation: sheet-away-left 0.68s cubic-bezier(0.55, 0.02, 0.75, 0.6) both;
+  clip-path: inset(-10% calc(100% - var(--hang)) -10% 0);
+}
+.hero[data-leaving] .hero-layer[data-field="b"] {
+  animation-name: sheet-away-right;
+  clip-path: inset(-10% 0 -10% var(--hang));
+}
+.hero[data-leaving] .hero-form {
+  animation: sheet-away-left 0.68s cubic-bezier(0.55, 0.02, 0.75, 0.6) both;
+}
+@keyframes sheet-away-left {
+  to {
+    transform: translateX(-76vw) rotate(-3deg);
+  }
+}
+@keyframes sheet-away-right {
+  to {
+    transform: translateX(48vw) rotate(2.4deg);
+  }
+}

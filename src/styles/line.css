@@ -1,0 +1,69 @@
+/* The plumb line lies above the page. Without JavaScript every section shows its own still string. */
+.plumb {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  --bob-edge: var(--night);
+  --bob-point: var(--night);
+}
+[data-theme="dark"] .plumb {
+  --bob-edge: transparent;
+  --bob-point: var(--chalk);
+}
+.plumb canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.plumb-bob {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4rem;
+  height: 10rem;
+  margin-left: -2rem;
+  transform-origin: 50% 0;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  will-change: transform;
+}
+.plumb-bob:active {
+  cursor: grabbing;
+}
+.plumb-bob svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+html:not([data-line]) .plumb {
+  visibility: hidden;
+}
+
+/* The place where the string hangs in a section. */
+.hang {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--hang, 50%);
+  width: 0;
+  pointer-events: none;
+}
+html:not([data-line]) .hang {
+  border-left: 2px solid var(--string);
+}
+
+@media (max-width: 44rem) {
+  .plumb-bob {
+    width: 2.5rem;
+    height: 6.25rem;
+    margin-left: -1.25rem;
+  }
+}
+@media print {
+  .plumb {
+    display: none;
+  }
+}

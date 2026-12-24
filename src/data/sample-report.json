@@ -1,0 +1,1392 @@
+{
+ "version": 1,
+ "checkedAt": "2026-01-05T07:00:00.000Z",
+ "page": {
+  "requested": "https://marigoldbakery.example/",
+  "url": "https://marigoldbakery.example/",
+  "title": "Home",
+  "description": "",
+  "language": "en",
+  "status": 200,
+  "bytes": 3938,
+  "sentBytes": 3938,
+  "waitMs": 640,
+  "totalMs": 680,
+  "server": "Apache",
+  "protocol": "HTTP/2",
+  "headerCount": 6
+ },
+ "outline": {
+  "title": "Home",
+  "address": "marigoldbakery.example",
+  "rightToLeft": false,
+  "blocks": [
+   {
+    "id": 0,
+    "section": 0,
+    "kind": "nav",
+    "links": 6,
+    "labels": [
+     "Menu",
+     "Cakes",
+     "Visit",
+     "Our story",
+     "Contact"
+    ],
+    "brand": "Marigold Bakery"
+   },
+   {
+    "id": 1,
+    "section": 1,
+    "kind": "heading",
+    "level": 1,
+    "text": "Warm bread by seven, every morning"
+   },
+   {
+    "id": 2,
+    "section": 1,
+    "kind": "text",
+    "words": [
+     2,
+     3,
+     3,
+     5,
+     2,
+     5,
+     3,
+     5,
+     3,
+     4,
+     2,
+     5,
+     2,
+     3,
+     4,
+     3,
+     6,
+     3,
+     7,
+     3,
+     5,
+     4,
+     3,
+     2,
+     3,
+     8,
+     4,
+     5,
+     3,
+     9,
+     4,
+     4,
+     3,
+     8,
+     2,
+     5
+    ],
+    "total": 36
+   },
+   {
+    "id": 3,
+    "section": 1,
+    "kind": "buttons",
+    "labels": [
+     "See the menu",
+     "Order a cake"
+    ]
+   },
+   {
+    "id": 4,
+    "section": 1,
+    "kind": "image",
+    "ratio": 2.2222222222222223,
+    "size": "1600 × 720",
+    "alt": "missing"
+   },
+   {
+    "id": 5,
+    "section": 2,
+    "kind": "heading",
+    "level": 2,
+    "text": "Out of the oven today"
+   },
+   {
+    "id": 6,
+    "section": 2,
+    "kind": "grid",
+    "columns": 4,
+    "count": 4,
+    "items": [
+     {
+      "ratio": 1,
+      "heading": "Cardamom buns",
+      "words": 5
+     },
+     {
+      "ratio": 1,
+      "heading": "Masala sourdough",
+      "words": 7
+     },
+     {
+      "ratio": 1,
+      "heading": "Mango cheesecake",
+      "words": 5
+     },
+     {
+      "ratio": 1,
+      "heading": "Saffron rusk",
+      "words": 5
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "section": 2,
+    "kind": "text",
+    "words": [
+     6,
+     6,
+     4,
+     3,
+     7,
+     3,
+     2,
+     3,
+     8
+    ],
+    "total": 9
+   },
+   {
+    "id": 8,
+    "section": 3,
+    "kind": "image",
+    "ratio": 0.8181818181818182,
+    "size": "900 × 1100",
+    "alt": "given"
+   },
+   {
+    "id": 9,
+    "section": 3,
+    "kind": "heading",
+    "level": 2,
+    "text": "Cakes for a big day"
+   },
+   {
+    "id": 10,
+    "section": 3,
+    "kind": "text",
+    "words": [
+     4,
+     2,
+     3,
+     4,
+     6,
+     3,
+     6,
+     3,
+     4,
+     3,
+     3,
+     4,
+     2,
+     4,
+     2,
+     4,
+     1,
+     5,
+     3,
+     6,
+     3,
+     5,
+     3,
+     3,
+     4,
+     2,
+     4,
+     6,
+     3,
+     5,
+     6,
+     3,
+     3,
+     2,
+     5,
+     5,
+     5,
+     2,
+     9,
+     3,
+     3,
+     5,
+     4,
+     5,
+     5
+    ],
+    "total": 45
+   },
+   {
+    "id": 11,
+    "section": 3,
+    "kind": "buttons",
+    "labels": [
+     "Ask about a cake"
+    ]
+   },
+   {
+    "id": 12,
+    "section": 4,
+    "kind": "heading",
+    "level": 2,
+    "text": "When we are open"
+   },
+   {
+    "id": 13,
+    "section": 4,
+    "kind": "table",
+    "rows": 5,
+    "columns": 3
+   },
+   {
+    "id": 14,
+    "section": 4,
+    "kind": "text",
+    "words": [
+     4,
+     2,
+     2,
+     2,
+     6,
+     5,
+     4,
+     2,
+     3,
+     4,
+     7,
+     3,
+     3,
+     3,
+     2,
+     3,
+     4
+    ],
+    "total": 17
+   },
+   {
+    "id": 15,
+    "section": 5,
+    "kind": "heading",
+    "level": 2,
+    "text": "Get the weekly bake list"
+   },
+   {
+    "id": 16,
+    "section": 5,
+    "kind": "form",
+    "fields": [
+     "Your name",
+     "Your email"
+    ],
+    "button": "Send me the list"
+   },
+   {
+    "id": 17,
+    "section": 6,
+    "kind": "footer",
+    "columns": [
+     3,
+     2
+    ],
+    "links": 5
+   }
+  ],
+  "dropped": 0,
+  "elements": 103,
+  "words": 227,
+  "links": 16,
+  "images": 6
+ },
+ "findings": [
+  {
+   "id": "heavy-images",
+   "area": "speed",
+   "severity": "high",
+   "title": "3 pictures weigh more than 300 kB",
+   "evidence": [
+    {
+     "text": "/images/shop-front.jpg",
+     "note": "2.6 MB, 4800 by 2160 pixels"
+    },
+    {
+     "text": "/images/wedding-cake.jpg",
+     "note": "684 kB, 1800 by 2200 pixels"
+    },
+    {
+     "text": "/images/cardamom-buns.jpg",
+     "note": "312 kB, 1200 by 1200 pixels"
+    }
+   ],
+   "more": 0,
+   "why": "Pictures are usually the heaviest part of a page. One photo straight from a camera can weigh more than everything else together.",
+   "fix": "Save them no wider than they are shown (1600 pixels is plenty for a full-width photo) as WebP or AVIF. The free tool squoosh.app does it in the browser.",
+   "pin": 4
+  },
+  {
+   "id": "title",
+   "area": "search",
+   "severity": "medium",
+   "title": "The title only says \"Home\"",
+   "evidence": [
+    {
+     "text": "<title>",
+     "code": true,
+     "line": 5,
+     "note": "Home"
+    }
+   ],
+   "more": 0,
+   "why": "The title is the blue line people click in search results and the name on the browser tab. Without one, Google makes up its own.",
+   "fix": "Replace it with words that describe this page. Someone who sees only the title should know what they will get.",
+   "snippet": {
+    "language": "html",
+    "code": "<title>Warm bread by seven, every morning</title>"
+   },
+   "pin": "head"
+  },
+  {
+   "id": "description",
+   "area": "search",
+   "severity": "medium",
+   "title": "The page has no description",
+   "evidence": [
+    {
+     "text": "There is no <meta name=\"description\"> tag in the page."
+    }
+   ],
+   "more": 0,
+   "why": "The description is often the grey text under your title in search results. Without it, Google picks a sentence from the page, and it may not be your best one.",
+   "fix": "Write one or two plain sentences, about 150 characters. The draft below uses words from your page, so read it once before you use it.",
+   "snippet": {
+    "language": "html",
+    "code": "<meta name=\"description\" content=\"We mix the dough at night and light the oven at four. By the time the school bus passes, the first buns are on the counter.\">"
+   },
+   "pin": "head"
+  },
+  {
+   "id": "social-image",
+   "area": "search",
+   "severity": "medium",
+   "title": "Shared links have no picture",
+   "evidence": [
+    {
+     "text": "There is no og:image tag in the page."
+    }
+   ],
+   "more": 0,
+   "why": "When someone shares the page on WhatsApp, LinkedIn or Slack, this picture is most of what people see.",
+   "fix": "Make one picture of 1200 by 630 pixels with the name of the page on it, and name it inside <head>.",
+   "snippet": {
+    "language": "html",
+    "code": "<meta property=\"og:image\" content=\"https://marigoldbakery.example/social.png\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">"
+   },
+   "pin": "head"
+  },
+  {
+   "id": "image-text",
+   "area": "access",
+   "severity": "medium",
+   "title": "3 images have no description",
+   "evidence": [
+    {
+     "text": "<img src=\"/images/shop-front.jpg\" width=\"1600\" height=\"720\">",
+     "code": true,
+     "line": 32
+    },
+    {
+     "text": "<img src=\"/images/masala-sourdough.jpg\" width=\"600\" height=\"600\">",
+     "code": true,
+     "line": 39
+    },
+    {
+     "text": "<img src=\"/images/mango-cheesecake.jpg\" width=\"600\" height=\"600\">",
+     "code": true,
+     "line": 40
+    }
+   ],
+   "more": 0,
+   "why": "People who cannot see an image hear its alt text instead. Google Images reads it too.",
+   "fix": "Say in a few words what each picture shows. If a picture is only decoration, write alt=\"\" so screen readers skip it.",
+   "snippet": {
+    "language": "html",
+    "code": "<img src=\"/images/shop-front.jpg\" alt=\"[What the picture shows]\">"
+   },
+   "pin": 4
+  },
+  {
+   "id": "field-labels",
+   "area": "access",
+   "severity": "medium",
+   "title": "2 form fields have only a hint inside the box",
+   "evidence": [
+    {
+     "text": "<input type=\"text\" name=\"name\" placeholder=\"Your name\">",
+     "code": true,
+     "line": 68
+    },
+    {
+     "text": "<input type=\"text\" name=\"email\" placeholder=\"Your email\">",
+     "code": true,
+     "line": 69
+    }
+   ],
+   "more": 0,
+   "why": "Without a label, a screen reader only says \"edit text\". A visible label also stays in view after people start typing.",
+   "fix": "A placeholder disappears as soon as someone types. Add a label. If the design has no room for one, use aria-label.",
+   "snippet": {
+    "language": "html",
+    "code": "<label for=\"name\">Your name</label>\n<input id=\"name\" name=\"name\">"
+   },
+   "pin": 16
+  },
+  {
+   "id": "contrast",
+   "area": "access",
+   "severity": "medium",
+   "title": "1 text is hard to read against its background",
+   "evidence": [
+    {
+     "text": "<p class=\"hint\" style=\"color: #b8b2a6; background-color: #ffffff\">",
+     "code": true,
+     "line": 43,
+     "note": "Contrast 2.1 to 1. Normal text needs 4.5."
+    }
+   ],
+   "more": 0,
+   "why": "Pale text on a pale background is hard to read in sunlight, on old screens and with tired eyes.",
+   "fix": "Make the text darker or the background lighter until the contrast is at least 4.5 to 1.",
+   "pin": 7
+  },
+  {
+   "id": "content-policy",
+   "area": "safety",
+   "severity": "medium",
+   "title": "There is no content security policy",
+   "evidence": [
+    {
+     "text": "No Content-Security-Policy header in the answer."
+    }
+   ],
+   "more": 0,
+   "why": "If someone manages to slip a script into your page, for example through a comment, this header can stop it from running.",
+   "fix": "Start in report-only mode, look at what it would block, then switch it on. The line below allows only your own files.",
+   "snippet": {
+    "language": "http",
+    "code": "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' https: data:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+   },
+   "pin": "server"
+  },
+  {
+   "id": "old-libraries",
+   "area": "safety",
+   "severity": "medium",
+   "title": "jQuery 1.12.4 has known security holes",
+   "evidence": [
+    {
+     "text": "<script src=\"/js/jquery-1.12.4.min.js\">",
+     "code": true,
+     "line": 10,
+     "note": "Versions before 3.5.0 can run code hidden in HTML (CVE-2020-11022 and CVE-2020-11023)."
+    }
+   ],
+   "more": 0,
+   "why": "Holes in old versions are public, and there are ready-made programs that look for them.",
+   "fix": "Update to the newest version (at least 3.5.0) and test the parts of the page that use it.",
+   "doubt": "Some systems, WordPress among them, repair an old version without changing its number.",
+   "pin": "head"
+  },
+  {
+   "id": "broken-links",
+   "area": "links",
+   "severity": "medium",
+   "title": "1 link leads nowhere",
+   "evidence": [
+    {
+     "text": "https://marigoldbakery.example/files/cakes-2023.pdf",
+     "line": 49,
+     "note": "Not found (404). Link text: \"click here\""
+    }
+   ],
+   "more": 0,
+   "why": "A dead link sends a visitor to an error page at the moment they wanted to know more.",
+   "fix": "Correct the address, link to the new place, or remove the link. If one of your own pages moved, add a redirect from the old address.",
+   "pin": 10
+  },
+  {
+   "id": "social-text",
+   "area": "search",
+   "severity": "low",
+   "title": "Shared links are missing a title and a text",
+   "evidence": [
+    {
+     "text": "Not in the page: og:title, og:description"
+    }
+   ],
+   "more": 0,
+   "why": "Apps read these tags for the preview card. Without them they guess from the title.",
+   "fix": "Add the tags inside <head>. They can repeat your title and description.",
+   "snippet": {
+    "language": "html",
+    "code": "<meta property=\"og:title\" content=\"[Title for the card]\">\n<meta property=\"og:description\" content=\"[One sentence]\">\n<meta property=\"og:url\" content=\"https://marigoldbakery.example/\">"
+   },
+   "pin": "head"
+  },
+  {
+   "id": "image-text-quality",
+   "area": "access",
+   "severity": "low",
+   "title": "1 image description is only a file name or a filler word",
+   "evidence": [
+    {
+     "text": "<img src=\"/images/saffron-rusk.jpg\" width=\"600\" height=\"600\" alt=\"IMG_2043.jpg\">",
+     "code": true,
+     "line": 41,
+     "note": "alt=\"IMG_2043.jpg\""
+    }
+   ],
+   "more": 0,
+   "why": "Hearing \"IMG underscore 2034 dot jpg\" does not help anyone.",
+   "fix": "Describe what the picture shows, or use alt=\"\" if it is decoration.",
+   "pin": 6
+  },
+  {
+   "id": "heading-order",
+   "area": "access",
+   "severity": "low",
+   "title": "The headings skip a level in 1 place",
+   "evidence": [
+    {
+     "text": "h2 to h4: \"Cardamom buns\"",
+     "line": 38
+    }
+   ],
+   "more": 0,
+   "why": "Many screen reader users jump from heading to heading. A skipped level feels like a missing chapter.",
+   "fix": "Choose the level by meaning, not by size. Go from h2 to h3, and set the size with CSS.",
+   "pin": 6
+  },
+  {
+   "id": "main-area",
+   "area": "access",
+   "severity": "low",
+   "title": "The main content is not marked",
+   "evidence": [
+    {
+     "text": "There is no <main> element in the page."
+    }
+   ],
+   "more": 0,
+   "why": "The <main> element lets people jump straight past the menu. Reader modes and some AI tools use it too.",
+   "fix": "Put everything between the header and the footer inside one <main>.",
+   "snippet": {
+    "language": "html",
+    "code": "<header>…</header>\n<main id=\"main\">\n  …\n</main>\n<footer>…</footer>"
+   },
+   "pin": 1
+  },
+  {
+   "id": "blocking-scripts",
+   "area": "speed",
+   "severity": "low",
+   "title": "2 scripts in the head hold up the page",
+   "evidence": [
+    {
+     "text": "<script src=\"/js/jquery-1.12.4.min.js\">",
+     "code": true,
+     "line": 10
+    },
+    {
+     "text": "<script src=\"/js/slider.js\">",
+     "code": true,
+     "line": 11
+    }
+   ],
+   "more": 0,
+   "why": "A plain script in the head stops the browser: no text appears until the script has been downloaded and run.",
+   "fix": "Add defer, so the script loads in the background and runs when the page is ready. Test afterwards: a few old scripts depend on running early.",
+   "snippet": {
+    "language": "html",
+    "code": "<script defer src=\"/js/jquery-1.12.4.min.js\"></script>"
+   },
+   "pin": "head"
+  },
+  {
+   "id": "image-format",
+   "area": "speed",
+   "severity": "low",
+   "title": "6 pictures could be about a third smaller in a modern format",
+   "evidence": [
+    {
+     "text": "/images/shop-front.jpg",
+     "note": "JPEG, 2.6 MB"
+    },
+    {
+     "text": "/images/wedding-cake.jpg",
+     "note": "JPEG, 684 kB"
+    },
+    {
+     "text": "/images/cardamom-buns.jpg",
+     "note": "JPEG, 312 kB"
+    },
+    {
+     "text": "/images/masala-sourdough.jpg",
+     "note": "JPEG, 298 kB"
+    },
+    {
+     "text": "/images/mango-cheesecake.jpg",
+     "note": "JPEG, 274 kB"
+    }
+   ],
+   "more": 1,
+   "why": "WebP and AVIF look the same at about two thirds of the size, and every current browser shows them.",
+   "fix": "Convert them to WebP. For these pictures that saves roughly 1.3 MB. This is an estimate.",
+   "snippet": {
+    "language": "html",
+    "code": "<picture>\n  <source srcset=\"/photo.webp\" type=\"image/webp\">\n  <img src=\"/photo.jpg\" alt=\"[What the picture shows]\" width=\"1200\" height=\"800\">\n</picture>"
+   },
+   "pin": 4
+  },
+  {
+   "id": "framing",
+   "area": "safety",
+   "severity": "low",
+   "title": "Any website may show this page inside its own",
+   "evidence": [
+    {
+     "text": "No X-Frame-Options header, and no frame-ancestors rule."
+    }
+   ],
+   "more": 0,
+   "why": "Someone could load your page invisibly on top of theirs and trick people into clicking your buttons.",
+   "fix": "Allow only your own site. If the page is meant to be embedded elsewhere, leave this as it is.",
+   "snippet": {
+    "language": "http",
+    "code": "Content-Security-Policy: frame-ancestors 'self'\nX-Frame-Options: SAMEORIGIN"
+   },
+   "pin": "server"
+  },
+  {
+   "id": "version-numbers",
+   "area": "safety",
+   "severity": "low",
+   "title": "The site tells everyone which version it runs",
+   "evidence": [
+    {
+     "text": "x-powered-by: PHP/7.4.33",
+     "code": true
+    }
+   ],
+   "more": 0,
+   "why": "When a hole is found in one version, attackers look for servers that announce it. This is a small detail, not a hole by itself.",
+   "fix": "Turn off version numbers in the server settings: ServerTokens Prod on Apache, server_tokens off on nginx, expose_php = Off for PHP. Keeping the software up to date matters more.",
+   "pin": "server"
+  },
+  {
+   "id": "keyboard-types",
+   "area": "phone",
+   "severity": "low",
+   "title": "1 field opens the wrong keyboard on a phone",
+   "evidence": [
+    {
+     "text": "<input type=\"text\" name=\"email\" placeholder=\"Your email\">",
+     "code": true,
+     "line": 69,
+     "note": "Use type=\"email\""
+    }
+   ],
+   "more": 0,
+   "why": "With the right type, phones show the @ key for an email address and big digits for a phone number.",
+   "fix": "Set the type of the field.",
+   "snippet": {
+    "language": "html",
+    "code": "<input type=\"email\" name=\"email\" autocomplete=\"email\">"
+   },
+   "pin": 16
+  },
+  {
+   "id": "autofill",
+   "area": "phone",
+   "severity": "low",
+   "title": "2 personal fields cannot be filled in with one tap",
+   "evidence": [
+    {
+     "text": "<input type=\"text\" name=\"name\" placeholder=\"Your name\">",
+     "code": true,
+     "line": 68
+    },
+    {
+     "text": "<input type=\"text\" name=\"email\" placeholder=\"Your email\">",
+     "code": true,
+     "line": 69
+    }
+   ],
+   "more": 0,
+   "why": "With autocomplete, one tap fills in a name, an address or a password. That saves a lot of typing on a small screen.",
+   "fix": "Tell the browser what each field is for.",
+   "snippet": {
+    "language": "html",
+    "code": "<input name=\"name\" autocomplete=\"name\">\n<input type=\"email\" name=\"email\" autocomplete=\"email\">\n<input type=\"password\" name=\"password\" autocomplete=\"current-password\">"
+   },
+   "pin": 16
+  },
+  {
+   "id": "empty-links",
+   "area": "links",
+   "severity": "low",
+   "title": "1 link goes nowhere",
+   "evidence": [
+    {
+     "text": "<a class=\"btn\" href=\"#\">",
+     "code": true,
+     "line": 50
+    }
+   ],
+   "more": 0,
+   "why": "A link to \"#\" jumps to the top of the page. If it opens a menu or a window, it should be a button.",
+   "fix": "Give the link a real address, or use a button for things that happen on the page.",
+   "snippet": {
+    "language": "html",
+    "code": "<button type=\"button\">[Open the menu]</button>"
+   },
+   "doubt": "A script may give them something to do, but they still do nothing until it has loaded.",
+   "pin": 11
+  },
+  {
+   "id": "machine-facts",
+   "area": "ai",
+   "severity": "low",
+   "title": "The page has no structured data",
+   "evidence": [
+    {
+     "text": "No JSON-LD and no schema.org details in the tags."
+    }
+   ],
+   "more": 0,
+   "why": "Structured data states plainly who you are, what a product costs or when an article was written, so nobody has to guess from the layout.",
+   "fix": "Start with who is behind the site. For an article, a product or an event, use the type that fits it from schema.org.",
+   "snippet": {
+    "language": "html",
+    "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"[Your name]\",\n  \"url\": \"[https://your-site]\",\n  \"logo\": \"[https://your-site/logo.png]\"\n}\n</script>"
+   },
+   "pin": "head"
+  },
+  {
+   "id": "permissions",
+   "area": "safety",
+   "severity": "note",
+   "title": "No limits on camera, microphone and location",
+   "evidence": [
+    {
+     "text": "No Permissions-Policy header in the answer."
+    }
+   ],
+   "more": 0,
+   "why": "This header switches off features you do not use, also for the frames and scripts of other companies on your page.",
+   "fix": "A small extra. Browsers ask the visitor in any case.",
+   "snippet": {
+    "language": "http",
+    "code": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+   },
+   "pin": "server"
+  },
+  {
+   "id": "home-screen-icon",
+   "area": "phone",
+   "severity": "note",
+   "title": "There is no icon for the home screen",
+   "evidence": [
+    {
+     "text": "No apple-touch-icon and no web app manifest."
+    }
+   ],
+   "more": 0,
+   "why": "People who save your site to their phone's home screen see this icon.",
+   "fix": "Optional. Add a square PNG of 180 by 180 pixels.",
+   "snippet": {
+    "language": "html",
+    "code": "<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">"
+   },
+   "pin": "head"
+  },
+  {
+   "id": "llms-file",
+   "area": "ai",
+   "severity": "note",
+   "title": "There is no llms.txt",
+   "evidence": [
+    {
+     "text": "https://marigoldbakery.example/llms.txt"
+    }
+   ],
+   "more": 0,
+   "why": "llms.txt is a proposal for a short guide that tells AI tools what a site is about. Nobody can promise that any tool reads it.",
+   "fix": "Optional. It takes ten minutes and may help tools that work with your documentation. It does not cost any points here.",
+   "snippet": {
+    "language": "text",
+    "code": "# [Name of the site]\n\n> [One sentence about what it offers]\n\n## Main pages\n\n- [Page name](https://marigoldbakery.example/): [what a reader finds there]"
+   },
+   "pin": "server"
+  }
+ ],
+ "passed": [
+  {
+   "id": "title-length",
+   "area": "search",
+   "text": "The title fits in search results: 4 characters"
+  },
+  {
+   "id": "title-repeated",
+   "area": "search",
+   "text": "There is only one title"
+  },
+  {
+   "id": "description-repeated",
+   "area": "search",
+   "text": "There is only one description"
+  },
+  {
+   "id": "main-heading",
+   "area": "search",
+   "text": "There is a main heading: \"Warm bread by seven, every morning\""
+  },
+  {
+   "id": "canonical",
+   "area": "search",
+   "text": "The page names its main address: https://marigoldbakery.example/"
+  },
+  {
+   "id": "indexable",
+   "area": "search",
+   "text": "Search engines may list the page"
+  },
+  {
+   "id": "refresh",
+   "area": "search",
+   "text": "The page does not jump somewhere else by itself"
+  },
+  {
+   "id": "thin-content",
+   "area": "search",
+   "text": "There is enough text to understand the page: 227 words"
+  },
+  {
+   "id": "robots-allows",
+   "area": "search",
+   "text": "robots.txt lets Google read the page"
+  },
+  {
+   "id": "robots-file",
+   "area": "search",
+   "text": "robots.txt works"
+  },
+  {
+   "id": "sitemap",
+   "area": "search",
+   "text": "There is a sitemap: https://marigoldbakery.example/sitemap.xml"
+  },
+  {
+   "id": "missing-page",
+   "area": "search",
+   "text": "Pages that do not exist say so: Status 404"
+  },
+  {
+   "id": "one-address",
+   "area": "search",
+   "text": "With and without www leads to the same place: www.marigoldbakery.example leads to marigoldbakery.example"
+  },
+  {
+   "id": "language-matches",
+   "area": "search",
+   "text": "The page is written in the language it names: en"
+  },
+  {
+   "id": "language-links",
+   "area": "search",
+   "text": "Links to other languages use real language codes: None on this page."
+  },
+  {
+   "id": "icon",
+   "area": "search",
+   "text": "The site has an icon: 1 icon"
+  },
+  {
+   "id": "readable-address",
+   "area": "search",
+   "text": "The address is easy to read"
+  },
+  {
+   "id": "text-encoding",
+   "area": "search",
+   "text": "The page names its text encoding: utf-8"
+  },
+  {
+   "id": "button-names",
+   "area": "access",
+   "text": "Buttons have names: 1 button"
+  },
+  {
+   "id": "link-names",
+   "area": "access",
+   "text": "Links have names: 16 links"
+  },
+  {
+   "id": "language",
+   "area": "access",
+   "text": "The page names its language: en"
+  },
+  {
+   "id": "skip-link",
+   "area": "access",
+   "text": "Keyboard users can skip the menu: 6 links and buttons before the content"
+  },
+  {
+   "id": "zoom",
+   "area": "access",
+   "text": "People can zoom in"
+  },
+  {
+   "id": "tab-order",
+   "area": "access",
+   "text": "The Tab key follows the page"
+  },
+  {
+   "id": "frame-titles",
+   "area": "access",
+   "text": "Embedded frames have a title: There are no frames."
+  },
+  {
+   "id": "repeated-ids",
+   "area": "access",
+   "text": "Every id is used once"
+  },
+  {
+   "id": "noise",
+   "area": "access",
+   "text": "Nothing plays sound or moves without asking"
+  },
+  {
+   "id": "label-targets",
+   "area": "access",
+   "text": "Labels point to a field that exists"
+  },
+  {
+   "id": "waiting",
+   "area": "speed",
+   "text": "The server answers quickly: 640 ms"
+  },
+  {
+   "id": "compression",
+   "area": "speed",
+   "text": "Text is sent compressed: gzip"
+  },
+  {
+   "id": "protocol",
+   "area": "speed",
+   "text": "The server speaks HTTP/2 or newer: HTTP/2"
+  },
+  {
+   "id": "html-size",
+   "area": "speed",
+   "text": "The HTML is a sensible size: 3.9 kB"
+  },
+  {
+   "id": "inline-images",
+   "area": "speed",
+   "text": "Pictures are not packed into the HTML"
+  },
+  {
+   "id": "many-styles",
+   "area": "speed",
+   "text": "Few style sheets hold up the page: 1 style sheet"
+  },
+  {
+   "id": "caching",
+   "area": "speed",
+   "text": "Browsers may keep files for the next visit: 9 of 9 files"
+  },
+  {
+   "id": "script-weight",
+   "area": "speed",
+   "text": "The JavaScript is light: 42 kB in 2 files"
+  },
+  {
+   "id": "lazy-images",
+   "area": "speed",
+   "text": "Pictures further down wait until they are needed: There are only a few pictures."
+  },
+  {
+   "id": "image-size-given",
+   "area": "speed",
+   "text": "Pictures reserve their space"
+  },
+  {
+   "id": "requests",
+   "area": "speed",
+   "text": "The page asks for a modest number of files: 9 named in the HTML"
+  },
+  {
+   "id": "other-servers",
+   "area": "speed",
+   "text": "The page depends on few other companies: 0 other servers"
+  },
+  {
+   "id": "font-swap",
+   "area": "speed",
+   "text": "Text shows while fonts load"
+  },
+  {
+   "id": "element-count",
+   "area": "speed",
+   "text": "The page has a reasonable number of elements: 103 elements"
+  },
+  {
+   "id": "missing-files",
+   "area": "speed",
+   "text": "Every file the page asks for exists: 9 files"
+  },
+  {
+   "id": "https",
+   "area": "safety",
+   "text": "The page uses HTTPS: TLS 1.3"
+  },
+  {
+   "id": "https-redirect",
+   "area": "safety",
+   "text": "The http address leads to https"
+  },
+  {
+   "id": "certificate",
+   "area": "safety",
+   "text": "The certificate is valid for a while: 69 days left, from Let's Encrypt"
+  },
+  {
+   "id": "hsts",
+   "area": "safety",
+   "text": "Browsers remember to use HTTPS: For 365 days"
+  },
+  {
+   "id": "sniffing",
+   "area": "safety",
+   "text": "Browsers do not guess file types"
+  },
+  {
+   "id": "referrer",
+   "area": "safety",
+   "text": "Full addresses are not passed to other sites: Browsers use a safe rule when none is set."
+  },
+  {
+   "id": "cookies",
+   "area": "safety",
+   "text": "Cookies are protected: The page sets no cookies in its first answer."
+  },
+  {
+   "id": "mixed-content",
+   "area": "safety",
+   "text": "Everything on the page loads over HTTPS"
+  },
+  {
+   "id": "open-form",
+   "area": "safety",
+   "text": "Forms send their data over HTTPS"
+  },
+  {
+   "id": "secret-in-page",
+   "area": "safety",
+   "text": "No secret keys in the HTML"
+  },
+  {
+   "id": "script-fingerprint",
+   "area": "safety",
+   "text": "Scripts from public libraries are pinned"
+  },
+  {
+   "id": "viewport",
+   "area": "phone",
+   "text": "The page fits itself to the screen"
+  },
+  {
+   "id": "fixed-width",
+   "area": "phone",
+   "text": "No box is wider than a phone"
+  },
+  {
+   "id": "layout-rules",
+   "area": "phone",
+   "text": "Browsers use modern layout rules"
+  },
+  {
+   "id": "old-plugins",
+   "area": "phone",
+   "text": "Nothing needs an old plugin"
+  },
+  {
+   "id": "field-zoom",
+   "area": "phone",
+   "text": "Tapping a field does not zoom the page"
+  },
+  {
+   "id": "small-text",
+   "area": "phone",
+   "text": "Text is large enough to read"
+  },
+  {
+   "id": "tap-size",
+   "area": "phone",
+   "text": "Nothing is too small to tap: Only sizes written into the tags can be seen."
+  },
+  {
+   "id": "phone-numbers",
+   "area": "phone",
+   "text": "Phone numbers can be tapped"
+  },
+  {
+   "id": "server-error-links",
+   "area": "links",
+   "text": "None of your own pages answered with an error"
+  },
+  {
+   "id": "private-links",
+   "area": "links",
+   "text": "No link points to a private computer"
+  },
+  {
+   "id": "mistyped-links",
+   "area": "links",
+   "text": "Every link is written correctly"
+  },
+  {
+   "id": "bare-profiles",
+   "area": "links",
+   "text": "Profile links lead to a profile"
+  },
+  {
+   "id": "missing-targets",
+   "area": "links",
+   "text": "Jump links have a target"
+  },
+  {
+   "id": "http-links",
+   "area": "links",
+   "text": "Links to your own pages use https"
+  },
+  {
+   "id": "moved-links",
+   "area": "links",
+   "text": "Links to your own pages go there directly"
+  },
+  {
+   "id": "vague-links",
+   "area": "links",
+   "text": "Link texts say where they lead"
+  },
+  {
+   "id": "text-without-scripts",
+   "area": "ai",
+   "text": "The text is there before any script runs: 227 words in the HTML"
+  },
+  {
+   "id": "ai-answers",
+   "area": "ai",
+   "text": "AI search tools may read the page: 9 crawlers looked up in robots.txt"
+  },
+  {
+   "id": "ai-training",
+   "area": "ai",
+   "text": "AI training crawlers are not blocked"
+  },
+  {
+   "id": "sections",
+   "area": "ai",
+   "text": "Long text is divided by headings: 4 headings for 227 words"
+  },
+  {
+   "id": "quotes-allowed",
+   "area": "ai",
+   "text": "Search engines may quote the page"
+  }
+ ],
+ "skipped": [
+  {
+   "id": "description-length",
+   "area": "search",
+   "text": "The description has a good length",
+   "reason": "There is no description to measure."
+  },
+  {
+   "id": "structured-data",
+   "area": "search",
+   "text": "The structured data can be read",
+   "reason": "This page has no JSON-LD. See the AI answers area."
+  }
+ ],
+ "template": {
+  "signs": [],
+  "score": 0,
+  "looked": 16
+ },
+ "technologies": [
+  {
+   "name": "PHP",
+   "kind": "language",
+   "evidence": "Header x-powered-by: PHP/7.4.33",
+   "version": "7.4.33"
+  },
+  {
+   "name": "Apache",
+   "kind": "hosting",
+   "evidence": "Header server: Apache"
+  },
+  {
+   "name": "jQuery",
+   "kind": "library",
+   "evidence": "File marigoldbakery.example/js/jquery-1.12.4.min.js",
+   "version": "1.12.4"
+  }
+ ],
+ "links": [
+  {
+   "url": "https://marigoldbakery.example/menu.html",
+   "text": "Menu",
+   "internal": true,
+   "state": "ok",
+   "answer": "Works (200)",
+   "line": 18
+  },
+  {
+   "url": "https://marigoldbakery.example/cakes.html",
+   "text": "Cakes",
+   "internal": true,
+   "state": "ok",
+   "answer": "Works (200)",
+   "line": 19
+  },
+  {
+   "url": "https://marigoldbakery.example/visit.html",
+   "text": "Visit",
+   "internal": true,
+   "state": "ok",
+   "answer": "Works (200)",
+   "line": 20
+  },
+  {
+   "url": "https://marigoldbakery.example/story.html",
+   "text": "Our story",
+   "internal": true,
+   "state": "ok",
+   "answer": "Works (200)",
+   "line": 21
+  },
+  {
+   "url": "https://marigoldbakery.example/contact.html",
+   "text": "Contact",
+   "internal": true,
+   "state": "ok",
+   "answer": "Works (200)",
+   "line": 22
+  },
+  {
+   "url": "https://marigoldbakery.example/order.html",
+   "text": "Order a cake",
+   "internal": true,
+   "state": "ok",
+   "answer": "Works (200)",
+   "line": 31
+  },
+  {
+   "url": "https://marigoldbakery.example/files/cakes-2023.pdf",
+   "text": "click here",
+   "internal": true,
+   "state": "broken",
+   "answer": "Not found (404)",
+   "line": 49
+  },
+  {
+   "url": "http://maps.example.com/marigold",
+   "text": "the map",
+   "internal": false,
+   "state": "ok",
+   "answer": "Works (200)",
+   "line": 62
+  },
+  {
+   "url": "https://marigoldbakery.example/jobs.html",
+   "text": "Work with us",
+   "internal": true,
+   "state": "moved",
+   "answer": "Works, but moved to a new address",
+   "line": 78
+  }
+ ],
+ "linkTotal": 9,
+ "files": [
+  {
+   "url": "https://marigoldbakery.example/",
+   "kind": "page",
+   "bytes": 3938,
+   "internal": true
+  },
+  {
+   "url": "https://marigoldbakery.example/css/style.css",
+   "kind": "style",
+   "bytes": 687,
+   "internal": true
+  },
+  {
+   "url": "https://marigoldbakery.example/js/jquery-1.12.4.min.js",
+   "kind": "script",
+   "bytes": 33800,
+   "internal": true
+  },
+  {
+   "url": "https://marigoldbakery.example/js/slider.js",
+   "kind": "script",
+   "bytes": 8200,
+   "internal": true
+  },
+  {
+   "url": "https://marigoldbakery.example/images/shop-front.jpg",
+   "kind": "image",
+   "bytes": 2640000,
+   "internal": true
+  },
+  {
+   "url": "https://marigoldbakery.example/images/cardamom-buns.jpg",
+   "kind": "image",
+   "bytes": 312000,
+   "internal": true
+  },
+  {
+   "url": "https://marigoldbakery.example/images/masala-sourdough.jpg",
+   "kind": "image",
+   "bytes": 298000,
+   "internal": true
+  },
+  {
+   "url": "https://marigoldbakery.example/images/mango-cheesecake.jpg",
+   "kind": "image",
+   "bytes": 274000,
+   "internal": true
+  },
+  {
+   "url": "https://marigoldbakery.example/images/saffron-rusk.jpg",
+   "kind": "image",
+   "bytes": 256000,
+   "internal": true
+  },
+  {
+   "url": "https://marigoldbakery.example/images/wedding-cake.jpg",
+   "kind": "image",
+   "bytes": 684000,
+   "internal": true
+  }
+ ],
+ "notices": []
+}

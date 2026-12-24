@@ -1,0 +1,108 @@
+/* The wall of seven courses */
+.maths {
+  --wall: 34%;
+  --hang: calc(var(--m) + (100% - 2 * var(--m) - var(--gutter)) * 0.34);
+}
+.maths-grid {
+  display: grid;
+  grid-template-columns: 52% 1fr;
+  column-gap: 5%;
+  margin-top: 2.75rem;
+  align-items: end;
+}
+.wall {
+  display: grid;
+  transform: skewX(calc(var(--wall-lean) * -1));
+  transform-origin: 0 100%;
+  transition: transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+/* The ground stays level. Only the wall leans. */
+.wall-ground {
+  border-bottom: 2px solid var(--line);
+}
+.course {
+  position: relative;
+  display: block;
+  height: calc(max(2.9rem, var(--counts) * 0.31rem));
+  cursor: ew-resize;
+}
+.course-stone {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 65.4%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 1.1rem;
+  background: var(--line);
+  color: var(--bg);
+  border: solid var(--bg);
+  border-width: 1.5px 0;
+  font-weight: 700;
+  font-size: 1.125rem;
+  transform: translateX(calc(var(--off) * 52.9%));
+}
+.course-stone b {
+  font-weight: 800;
+  font-size: 1.375rem;
+  min-width: 1.9ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.course:hover .course-stone {
+  background: color-mix(in srgb, var(--line) 86%, var(--night));
+}
+.course input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.course:focus-within .course-stone {
+  outline: 3px solid var(--brass);
+  outline-offset: -5px;
+}
+.maths-words p + p {
+  margin-top: 1rem;
+}
+.maths-words .maths-sum {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.5rem;
+  margin-block: 1.6rem;
+  border-top: 1.5px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.maths-sum > * {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+  align-self: stretch;
+}
+.maths-sum b {
+  text-align: right;
+  font-weight: 750;
+}
+.maths-sum .maths-lean {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--line);
+}
+
+@media (max-width: 59.99rem) {
+  .maths {
+    --hang: calc(100% - 1.15rem);
+  }
+  .maths-grid {
+    display: block;
+    margin-top: 2rem;
+  }
+  .maths-words {
+    margin-top: 2.5rem;
+  }
+  .course-stone {
+    padding-inline: 0.8rem;
+  }
+}
